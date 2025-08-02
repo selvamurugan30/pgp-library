@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>PGP College Library</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 15px; }
+        h1, h2 { text-align: center; }
+        .department-list a {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>PGP College of Arts and Science</h1>
+    <h2>MELVIL DEWEY Main Library</h2>
+
+    <div class="department-list" id="deptList"></div>
+
+    <script>
+        // ✅ Real data from your CSV
+        const data = [
+            {"Title": "TAMILMOHZI AKARATHI", "Department": "TAMIL"},
+            {"Title": "OXFORD ENGLISH DICTIONARY", "Department": "GENERAL"},
+            {"Title": "ENGLISH STEP BY STEP", "Department": "ENGLISH"},
+            {"Title": "ENGLISH AT WORK", "Department": "ENGLISH"},
+            {"Title": "PRACTICAL ENGLISH GRAMMAR", "Department": "ENGLISH"},
+            {"Title": "OXFORD DICTIONARY OF ENGLISH", "Department": "GENERAL"},
+            {"Title": "MODERN ENGLISH", "Department": "ENGLISH"},
+            {"Title": "JOUNIOR ENGLISH GRAMMER COMPOSITION", "Department": "ENGLISH"},
+            {"Title": "ENCYCLOPAEDIA BRITANICA EVENTS OF 1993", "Department": "GENERAL"},
+            {"Title": "CONCISE OXFORD DICTIONARY", "Department": "GENERAL"}
+            // ... include all rows here
+        ];
+
+        // Extract unique departments
+        const departments = [...new Set(data.map(item => item.Department))];
+
+        // Save data for books.html
+        localStorage.setItem('libraryData', JSON.stringify(data));
+
+        // Render departments
+        const deptListDiv = document.getElementById('deptList');
+        departments.forEach(dept => {
+            const link = document.createElement('a');
+            link.textContent = dept;
+            link.href = `books.html?dept=${encodeURIComponent(dept)}`;
+            deptListDiv.appendChild(link);
+        });
+    </script>
+</body>
+</html>
